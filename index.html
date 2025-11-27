@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário de Avaliação - Locação Veicular</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C2C2C;
+            --primary-hover: #1A1A1A;
+            --background: #000000;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(60, 60, 60, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(40, 40, 40, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(50, 50, 50, 0.15) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            padding: 40px;
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a4a4a, #6a6a6a);
+            border-radius: 2px;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            margin-right: 12px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-group {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-group h4 {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .contact-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+            color: white;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, #4a4a4a, #3a3a3a);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .radio-option label:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            .form-card {
+                padding: 24px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .contact-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message h2 {
+            color: var(--text-primary);
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .success-message p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <h1>Questionário de Avaliação</h1>
+                <p>Locação Veicular</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="step-indicator" id="stepIndicator">Etapa 1 de 16</div>
+
+            <form id="rentalForm">
+                <!-- Etapa 1: Nome -->
+                <div class="step active" data-step="1">
+                    <div class="form-group">
+                        <label for="nomeCompleto">Nome completo:</label>
+                        <input type="text" id="nomeCompleto" name="nomeCompleto" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 2: Estado Civil -->
+                <div class="step" data-step="2">
+                    <div class="form-group">
+                        <label>Estado civil:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="solteiro" name="estadoCivil" value="Solteiro(a)" required>
+                                <label for="solteiro">Solteiro(a)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="casado" name="estadoCivil" value="Casado(a)">
+                                <label for="casado">Casado(a)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="divorciado" name="estadoCivil" value="Divorciado(a)">
+                                <label for="divorciado">Divorciado(a)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="viuvo" name="estadoCivil" value="Viúvo(a)">
+                                <label for="viuvo">Viúvo(a)</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 3: Endereço -->
+                <div class="step" data-step="3">
+                    <div class="form-group">
+                        <label for="endereco">Endereço completo:</label>
+                        <textarea id="endereco" name="endereco" placeholder="Rua, número, complemento, bairro, cidade, estado" required></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 4: Nome da mãe -->
+                <div class="step" data-step="4">
+                    <div class="form-group">
+                        <label for="nomeMae">Nome da mãe:</label>
+                        <input type="text" id="nomeMae" name="nomeMae" placeholder="Nome completo da mãe" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 5: Nome do pai -->
+                <div class="step" data-step="5">
+                    <div class="form-group">
+                        <label for="nomePai">Nome do pai:</label>
+                        <input type="text" id="nomePai" name="nomePai" placeholder="Nome completo do pai" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 6: CPF -->
+                <div class="step" data-step="6">
+                    <div class="form-group">
+                        <label for="cpf">CPF:</label>
+                        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 7: RG -->
+                <div class="step" data-step="7">
+                    <div class="form-group">
+                        <label for="rg">RG:</label>
+                        <input type="text" id="rg" name="rg" placeholder="00.000.000-0" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 8: Atividade -->
+                <div class="step" data-step="8">
+                    <div class="form-group">
+                        <label for="atividade">Qual será a atividade com a moto de aluguel?</label>
+                        <input type="text" id="atividade" name="atividade" placeholder="Ex: Entregas, aplicativo de transporte, etc." required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 9: Tempo na cidade -->
+                <div class="step" data-step="9">
+                    <div class="form-group">
+                        <label for="tempoCidade">Há quanto tempo reside na cidade de trabalho?</label>
+                        <input type="text" id="tempoCidade" name="tempoCidade" placeholder="Ex: 2 anos, 6 meses, etc." required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 10: Atividade atual -->
+                <div class="step" data-step="10">
+                    <div class="form-group">
+                        <label for="atividadeAtual">Atualmente trabalha em qual atividade?</label>
+                        <input type="text" id="atividadeAtual" name="atividadeAtual" placeholder="Sua atividade profissional atual" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 11: Experiência anterior -->
+                <div class="step" data-step="11">
+                    <div class="form-group">
+                        <label>Já trabalhou com moto alugada antes?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="expSim" name="experienciaAnterior" value="Sim" required>
+                                <label for="expSim">Sim</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="expNao" name="experienciaAnterior" value="Não">
+                                <label for="expNao">Não</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 12: Restrição no nome -->
+                <div class="step" data-step="12">
+                    <div class="form-group">
+                        <label for="restricao">Tem restrição no nome? Se sim, de qual valor e qual é a origem da restrição?</label>
+                        <textarea id="restricao" name="restricao" placeholder="Informe se possui restrição, o valor e a origem. Caso não possua, digite 'Não'." required></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 13: Antecedentes criminais -->
+                <div class="step" data-step="13">
+                    <div class="form-group">
+                        <label for="antecedentes">Possui antecedentes criminais? Se sim, qual o motivo?</label>
+                        <textarea id="antecedentes" name="antecedentes" placeholder="Informe se possui antecedentes e o motivo. Caso não possua, digite 'Não'." required></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 14: Contatos de referência -->
+                <div class="step" data-step="14">
+                    <div class="form-group">
+                        <label>Nos mande 5 telefones com respectivos nomes de pessoas que você conhece e que lhe conhecem:</label>
+                        
+                        <div class="contact-group">
+                            <h4>1° Contato</h4>
+                            <div class="contact-fields">
+                                <input type="text" name="contato1Nome" placeholder="Nome" required>
+                                <input type="text" name="contato1Tel" placeholder="Telefone" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-group">
+                            <h4>2° Contato</h4>
+                            <div class="contact-fields">
+                                <input type="text" name="contato2Nome" placeholder="Nome" required>
+                                <input type="text" name="contato2Tel" placeholder="Telefone" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-group">
+                            <h4>3° Contato</h4>
+                            <div class="contact-fields">
+                                <input type="text" name="contato3Nome" placeholder="Nome" required>
+                                <input type="text" name="contato3Tel" placeholder="Telefone" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-group">
+                            <h4>4° Contato</h4>
+                            <div class="contact-fields">
+                                <input type="text" name="contato4Nome" placeholder="Nome" required>
+                                <input type="text" name="contato4Tel" placeholder="Telefone" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-group">
+                            <h4>5° Contato</h4>
+                            <div class="contact-fields">
+                                <input type="text" name="contato5Nome" placeholder="Nome" required>
+                                <input type="text" name="contato5Tel" placeholder="Telefone" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 15: Tempo de locação -->
+                <div class="step" data-step="15">
+                    <div class="form-group">
+                        <label for="tempoLocacao">Quanto tempo pretende ficar com o veículo?</label>
+                        <input type="text" id="tempoLocacao" name="tempoLocacao" placeholder="Ex: 1 mês, 6 meses, 1 ano" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">Próximo</button>
+                    </div>
+                </div>
+
+                <!-- Etapa 16: Escolaridade -->
+                <div class="step" data-step="16">
+                    <div class="form-group">
+                        <label for="escolaridade">Qual é a sua escolaridade?</label>
+                        <select id="escolaridade" name="escolaridade" required>
+                            <option value="">Selecione...</option>
+                            <option value="Fundamental Incompleto">Fundamental Incompleto</option>
+                            <option value="Fundamental Completo">Fundamental Completo</option>
+                            <option value="Médio Incompleto">Médio Incompleto</option>
+                            <option value="Médio Completo">Médio Completo</option>
+                            <option value="Superior Incompleto">Superior Incompleto</option>
+                            <option value="Superior Completo">Superior Completo</option>
+                            <option value="Pós-graduação">Pós-graduação</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="prevStep()">Voltar</button>
+                        <button type="button" class="btn-primary" onclick="submitForm()">Enviar para WhatsApp</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 16;
+        const formData = {};
+
+        // Máscara para CPF
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                e.target.value = value;
+            }
+        });
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('stepIndicator').textContent = `Etapa ${currentStep} de ${totalSteps}`;
+        }
+
+        function saveCurrentStep() {
+            const currentStepElement = document.querySelector(`.step[data-step="${currentStep}"]`);
+            const inputs = currentStepElement.querySelectorAll('input, textarea, select');
+            
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    if (input.checked) {
+                        formData[input.name] = input.value;
+                    }
+                } else if (input.type === 'file') {
+                    if (input.files.length > 0) {
+                        formData[input.name] = input.files[0].name;
+                    }
+                } else {
+                    formData[input.name] = input.value;
+                }
+            });
+        }
+
+        function validateCurrentStep() {
+            const currentStepElement = document.querySelector(`.step[data-step="${currentStep}"]`);
+            const requiredInputs = currentStepElement.querySelectorAll('[required]');
+            
+            for (let input of requiredInputs) {
+                if (input.type === 'radio') {
+                    const radioGroup = currentStepElement.querySelectorAll(`input[name="${input.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) {
+                        alert('Por favor, selecione uma opção.');
+                        return false;
+                    }
+                } else if (!input.value.trim()) {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function nextStep() {
+            if (!validateCurrentStep()) return;
+            
+            saveCurrentStep();
+            
+            if (currentStep < totalSteps) {
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep++;
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep--;
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function submitForm() {
+            if (!validateCurrentStep()) return;
+            
+            saveCurrentStep();
+
+            // Construir mensagem para WhatsApp
+            let message = '📋 *QUESTIONÁRIO DE AVALIAÇÃO - LOCAÇÃO VEICULAR*\n\n';
+            message += `*Nome:* ${formData.nomeCompleto}\n`;
+            message += `*Estado Civil:* ${formData.estadoCivil}\n`;
+            message += `*Endereço:* ${formData.endereco}\n`;
+            message += `*Nome da Mãe:* ${formData.nomeMae}\n`;
+            message += `*Nome do Pai:* ${formData.nomePai}\n`;
+            message += `*CPF:* ${formData.cpf}\n`;
+            message += `*RG:* ${formData.rg}\n\n`;
+            
+            message += `*💼 INFORMAÇÕES PROFISSIONAIS:*\n`;
+            message += `*Atividade com a moto:* ${formData.atividade}\n`;
+            message += `*Tempo na cidade:* ${formData.tempoCidade}\n`;
+            message += `*Atividade atual:* ${formData.atividadeAtual}\n`;
+            message += `*Experiência anterior:* ${formData.experienciaAnterior}\n`;
+            message += `*Tempo de locação:* ${formData.tempoLocacao}\n`;
+            message += `*Escolaridade:* ${formData.escolaridade}\n\n`;
+            
+            message += `*⚠️ INFORMAÇÕES ADICIONAIS:*\n`;
+            message += `*Restrição no nome:* ${formData.restricao}\n`;
+            message += `*Antecedentes criminais:* ${formData.antecedentes}\n\n`;
+            
+            message += `*📞 CONTATOS DE REFERÊNCIA:*\n`;
+            message += `1. ${formData.contato1Nome} - ${formData.contato1Tel}\n`;
+            message += `2. ${formData.contato2Nome} - ${formData.contato2Tel}\n`;
+            message += `3. ${formData.contato3Nome} - ${formData.contato3Tel}\n`;
+            message += `4. ${formData.contato4Nome} - ${formData.contato4Tel}\n`;
+            message += `5. ${formData.contato5Nome} - ${formData.contato5Tel}\n`;
+
+            // Codificar mensagem para URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/558781076327?text=${encodedMessage}`;
+            
+            // Abrir WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Mostrar mensagem de sucesso
+            document.querySelector('.form-card').innerHTML = `
+                <div class="success-message">
+                    <div class="checkmark">✓</div>
+                    <h2>Enviado com sucesso!</h2>
+                    <p>Suas informações foram enviadas para o WhatsApp. Aguarde nosso contato!</p>
+                </div>
+            `;
+        }
+
+        // Inicializar barra de progresso
+        updateProgress();
+    </script>
+</body>
+</html>
